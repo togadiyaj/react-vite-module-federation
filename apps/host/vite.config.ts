@@ -2,6 +2,12 @@ import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
 import { defineConfig } from 'vite'
 
+const remoteEntry =
+  process.env.VITE_REMOTE_ENTRY ??
+  (process.env.CODESPACE_NAME
+    ? `https://${process.env.CODESPACE_NAME}-5174.app.github.dev/remoteEntry.js`
+    : 'http://localhost:5174/remoteEntry.js')
+
 export default defineConfig({
   plugins: [
     react(),
@@ -11,9 +17,7 @@ export default defineConfig({
         remote: {
           type: 'module',
           name: 'remote',
-          entry:
-            process.env.VITE_REMOTE_ENTRY ??
-            'http://localhost:5174/remoteEntry.js',
+          entry: remoteEntry,
           entryGlobalName: 'remote',
           shareScope: 'default',
         },
