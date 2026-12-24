@@ -6,8 +6,8 @@
     "apps/*"
   ],
   "scripts": {
-    "dev:host": "npm run dev --workspace @mf-demo/host",
-    "dev:remote": "npm run dev --workspace @mf-demo/remote",
+    "dev:host": "npm run dev --workspace @mf-demo/host --",
+    "dev:remote": "npm run dev --workspace @mf-demo/remote --",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   }
