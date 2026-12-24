@@ -36,7 +36,9 @@ npm run dev:remote -- --host 0.0.0.0
 npm run dev:host -- --host 0.0.0.0
 ```
 
-Open the **Ports** tab in the Codespaces panel and use **Open in Browser** for port 5173. The host discovers the remote URL from Codespaces' `CODESPACE_NAME`, so a newly created Codespace uses its own forwarded URL rather than a hardcoded hostname. The remote uses the same generated hostname for its asset origin. The remote allows CORS from the local host and the Codespaces-forwarded host on port 5173.
+In the **Ports** tab, change port 5174's visibility to **Public** so the browser can load the remote entry cross-origin, then use **Open in Browser** for port 5173. If port 5174 is Private, Codespaces' authentication proxy can prevent the browser from receiving the remote's CORS headers. The host discovers the remote URL from Codespaces' `CODESPACE_NAME`, so a newly created Codespace uses its own forwarded URL rather than a hardcoded hostname. The remote uses the same generated hostname for its asset origin and allows CORS from the local host and the Codespaces-forwarded host on port 5173.
+
+Public ports are accessible to anyone with the URL. Keep port 5174 Private when you are not using the demo.
 
 If you need to use a different remote URL, set the overrides before starting the relevant app:
 
