@@ -1,7 +1,11 @@
 import { useState } from 'react'
 
-function Counter() {
-  const [count, setCount] = useState(0)
+type CounterProps = {
+  initialCount?: number
+}
+
+function Counter({ initialCount = 0 }: CounterProps) {
+  const [count, setCount] = useState(initialCount)
 
   return (
     <div

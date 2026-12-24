@@ -22,13 +22,13 @@ export default defineConfig({
           shareScope: 'default',
         },
       },
-      shared: ['react', 'react-dom'],
       dts: false,
     }),
   ],
   server: {
     port: 5173,
     strictPort: true,
+    host: '0.0.0.0',
   },
   build: {
     target: 'esnext',

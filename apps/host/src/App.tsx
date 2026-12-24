@@ -1,7 +1,37 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import './App.css'
 
-const RemoteCounter = lazy(() => import('remote/Counter'))
+const RemoteCounter = lazy(async () => {
+  const module = await import('remote/Counter')
+  const createProvider = module.default
+
+  function BridgedCounter() {
+    const containerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+      const container = containerRef.current
+      if (!container) return
+
+      const provider = createProvider()
+      void provider.render({
+        moduleName: 'remote/Counter',
+        dom: container,
+        initialCount: 4,
+      })
+
+      return () => {
+        provider.destroy({
+          moduleName: 'remote/Counter',
+          dom: container,
+        })
+      }
+    }, [])
+
+    return <div ref={containerRef} />
+  }
+
+  return { default: BridgedCounter }
+})
 
 function App() {
   return (
@@ -13,7 +43,7 @@ function App() {
         </a>
         <span className="app-badge">
           <span className="status-dot" />
-          HOST · :5173
+          HOST · React 18 · :5173
         </span>
       </header>
 
@@ -38,7 +68,7 @@ function App() {
           </div>
           <span className="app-badge remote-badge">
             <span className="status-dot" />
-            REMOTE · :5174
+            REMOTE · React 19 · :5174
           </span>
         </div>
         <Suspense

@@ -8,6 +8,9 @@
   "scripts": {
     "dev:host": "npm run dev --workspace @mf-demo/host --",
     "dev:remote": "npm run dev --workspace @mf-demo/remote --",
+    "android:sync": "npm run build --workspace @mf-demo/remote && VITE_REMOTE_ENTRY=http://localhost/remote/remoteEntry.js npm run build --workspace @mf-demo/host && node scripts/package-android.mjs && cd apps/host && npx cap sync android",
+    "android:open": "cd apps/host && npx cap open android",
+    "android:run": "npm run android:sync && cd apps/host && npx cap run android",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   }

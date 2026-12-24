@@ -1,6 +1,7 @@
 declare module 'remote/Counter' {
-  import type { ComponentType } from 'react'
-
-  const Counter: ComponentType
-  export default Counter
+  const provider: () => {
+    render: (info: { dom: HTMLElement; [key: string]: unknown }) => Promise<void>
+    destroy: (info: { moduleName: string; dom: HTMLElement }) => void
+  }
+  export default provider
 }

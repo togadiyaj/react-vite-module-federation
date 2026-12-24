@@ -5,7 +5,7 @@ A small Module Federation starter with two independent React + Vite apps:
 - **Host** (`apps/host`, port 5173) dynamically imports a component from the remote.
 - **Remote** (`apps/remote`, port 5174) exposes its counter as `./Counter` through `remoteEntry.js`.
 
-Both apps share `react` and `react-dom` so the remote component uses the host's React runtime.
+The host uses React 18 and the remote uses React 19. A React bridge crosses the framework boundary without sharing React runtime dependencies.
 
 ## Run locally
 
@@ -55,6 +55,24 @@ To build both apps:
 ```sh
 npm run build
 ```
+
+## Run on Android with Capacitor
+
+The Android package wraps both apps. The React 18 host and React 19 remote production assets are copied into the same Capacitor web bundle. The device loads `http://localhost/remote/remoteEntry.js`; it does not need a Vite remote server.
+
+Sync both production bundles into the Android project:
+
+```sh
+npm run android:sync
+```
+
+Open the Android project:
+
+```sh
+npm run android:open
+```
+
+The Android entry and remote assets are packaged at build time. Re-run `npm run android:sync` after changing either app.
 
 ## How it works
 
